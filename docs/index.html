@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi panel de mercados</title>
+<meta name="description" content="Panel educativo de mercados: oro, índices, acciones, divisas y cripto, con señales explicadas para practicar en cuenta demo.">
+<meta name="theme-color" content="#00463c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#10201c,#e8f0ec);--mute:light-dark(#566661,#9db0a9);
+--line:light-dark(#e2e8e5,#20332e);--card:light-dark(#f5f8f6,#11231e);
+--hero:#00463c;--heroInk:#ffffff;--lime:#e6f5c8;--up:light-dark(#0d7a4f,#7fd8a6);--down:#ff6f59;--downInk:light-dark(#c8402b,#ff8a77)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:28px;margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.hero{background:var(--hero);color:var(--heroInk);padding:22px 0 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--lime)}
+.top b{color:#fff}
+.estado{display:inline-flex;align-items:center;gap:8px}
+.punto{width:10px;height:10px;border-radius:50%;background:#9fb3ad}
+.punto.on{background:#b6f36b;box-shadow:0 0 0 4px #b6f36b33}
+h1{font-size:clamp(30px,5vw,50px);margin:16px 0 6px;max-width:22ch}
+.sub{color:var(--lime);max-width:70ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;margin-top:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.chartbox{background:#0a3a32;border-radius:14px;padding:14px 14px 8px}
+.chartbox header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chartbox h3{font-size:22px}
+.chartbox .px{font:600 22px "Inter Tight",sans-serif}
+#chart{width:100%;height:300px;display:block}
+.leyenda{font-size:13px;color:var(--lime);display:flex;gap:14px;flex-wrap:wrap;padding:4px 2px}
+.leyenda i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.cifra{border-top:1px solid #ffffff33;padding-top:10px}
+.cifra small{display:block;color:var(--lime);font-size:13px}
+.cifra b{font:700 26px "Inter Tight",sans-serif;display:block}
+.cifra span{font-size:14px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid transparent;cursor:pointer;background:var(--lime);color:#00463c}
+.btn.ghost{background:transparent;color:#fff;border-color:#ffffff55}
+.btn:focus-visible,.chip:focus-visible,tr:focus-visible{outline:3px solid #b6f36b;outline-offset:2px}
+.acciones{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+section{padding:34px 0 8px}
+.lead{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chip{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hero);border-color:var(--hero);color:#fff}
+.senales{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.sen{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.sen h3{font-size:21px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tag{font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tag.COMPRA{background:var(--up);color:light-dark(#fff,#062018)}
+.tag.VENTA{background:var(--down);color:#2a0a04}
+.tag.ESPERAR{background:var(--line);color:var(--ink)}
+.niveles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.niveles div{background:var(--bg);border-radius:10px;padding:8px 4px}
+.niveles small{display:block;color:var(--mute);font-size:13px}
+.niveles b{font:600 16px "Inter Tight",sans-serif}
+.razones{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.razones li{padding-left:26px;position:relative}
+.razones li::before{position:absolute;left:0;top:0;font-weight:700}
+.razones .p::before{content:"▲";color:var(--up)}.razones .m::before{content:"▼";color:var(--downInk)}.razones .n::before{content:"•";color:var(--mute)}
+.razones b{display:block}
+.leccion{font-size:14px;border-left:3px solid var(--hero);padding-left:10px;color:var(--mute)}
+:root[data-theme=dark] .leccion{border-color:var(--up)}
+.vacio{color:var(--mute);border:1px dashed var(--line);border-radius:14px;padding:18px}
+.barras{display:grid;gap:6px}
+.fila{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px;cursor:pointer;padding:4px 0;border-radius:6px}
+.fila:hover{background:var(--card)}
+.pista{position:relative;height:22px}
+.pista::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--line)}
+.barra{position:absolute;top:3px;height:16px;border-radius:4px}
+.barra.up{left:50%;background:var(--up)}.barra.dn{right:50%;background:var(--down)}
+.fila .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.up-t{color:var(--up)}.dn-t{color:var(--downInk)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+.aprende{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.aprende div{border-top:3px solid var(--hero);padding-top:10px}
+:root[data-theme=dark] .aprende div{border-color:var(--up)}
+.aprende h3{font-size:18px;margin-bottom:4px}
+.aprende p{margin:0;color:var(--mute);font-size:15px}
+ol.pasos{padding-left:22px;max-width:70ch}ol.pasos li{margin-bottom:6px}
+footer{background:var(--hero);color:var(--lime);margin-top:40px;padding:22px 0;font-size:14px}
+footer b{color:#fff}
+.aviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#10201c;color:#fff;padding:12px 16px;border-radius:10px;font-size:15px;max-width:min(92vw,480px);display:none;z-index:5}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}#chart{height:240px}.fila{grid-template-columns:minmax(0,7em) minmax(0,1fr) 5em}}
+@media(prefers-reduced-motion:no-preference){.sen,.fila{transition:background .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="hero">
+ <div class="wrap">
+  <div class="top">
+   <span class="estado"><span class="punto" id="punto"></span><span>Bolsa de Nueva York: <b id="mercado">cargando…</b></span></span>
+   <span id="actualizado">Cargando datos…</span>
+  </div>
+  <h1 id="titular">Cargando el mercado…</h1>
+  <p class="sub">Panel para aprender a operar: precios, qué mercado va mejor y posibles operaciones explicadas para practicar en tu cuenta demo de MetaTrader 5.</p>
+  <div class="grid">
+   <div class="chartbox">
+    <header><h3 id="cNombre">—</h3><span class="px" id="cPrecio"></span></header>
+    <svg id="chart" role="img" aria-label="Gráfico de precio"></svg>
+    <div class="leyenda"><span><i style="background:#fff"></i>Precio</span><span><i style="background:#b6f36b"></i>Media 20 días</span><span><i style="background:#8fd3ff"></i>Media 50 días</span><span id="lgNiveles"></span></div>
+   </div>
+   <div class="cifras" id="cifras"></div>
+   <div class="acciones">
+    <button class="btn" id="btnNotif" type="button">Activar avisos en este navegador</button>
+    <button class="btn ghost" id="btnRefrescar" type="button">Actualizar ahora</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<main class="wrap">
+ <section id="practicar">
+  <h2>Posibilidades para practicar en demo</h2>
+  <p class="lead">Aparecen cuando al menos dos indicadores coinciden. Cada una explica por qué, con su stop loss (SL) y take profit (TP). Ábrelas solo en tu cuenta demo y anota el resultado para aprender.</p>
+  <div class="chips" id="filtros"></div>
+  <div class="senales" id="senales"></div>
+ </section>
+
+ <section id="ranking">
+  <h2>Qué va mejor y qué va peor</h2>
+  <p class="lead">Variación de cada activo. Toca una fila para ver su gráfico arriba.</p>
+  <div class="chips" id="periodos"></div>
+  <div class="barras" id="barras"></div>
+ </section>
+
+ <section id="todos">
+  <h2>Todos los activos</h2>
+  <p class="lead">El nombre en MetaTrader 5 puede variar un poco según tu bróker (por ejemplo XAUUSD o GOLD).</p>
+  <table class="stack"><thead><tr><th>Activo</th><th>Nombre en MT5</th><th>Precio</th><th>Día</th><th>Semana</th><th>RSI</th><th>Señal</th></tr></thead><tbody id="tabla"></tbody></table>
+ </section>
+
+ <section id="aprende">
+  <h2>Aprende los indicadores</h2>
+  <p class="lead">Lo que usa la plataforma para decidir cada señal.</p>
+  <div class="aprende">
+   <div><h3>Medias móviles (20 y 50 días)</h3><p>Promedian el precio para mostrar la tendencia. Si el precio y la media de 20 están por encima de la de 50, la tendencia es alcista.</p></div>
+   <div><h3>RSI (índice de fuerza relativa)</h3><p>Va de 0 a 100. Por encima de 70 hay sobrecompra (subió demasiado rápido) y por debajo de 30 hay sobreventa (bajó demasiado rápido).</p></div>
+   <div><h3>MACD</h3><p>Mide el impulso. Cuando su histograma es positivo y crece, el impulso comprador gana fuerza; negativo y bajando, gana el vendedor.</p></div>
+   <div><h3>ATR (volatilidad)</h3><p>Cuánto se mueve el precio en un día normal. Se usa para poner el stop loss lejos del ruido: 1,5 veces el ATR.</p></div>
+   <div><h3>Stop loss y take profit</h3><p>El SL cierra la operación si sale mal y el TP la cierra con ganancia. Aquí el TP está al doble de distancia que el SL: riesgo 1 para ganar 2.</p></div>
+   <div><h3>Regla del 1 %</h3><p>No arriesgues más del 1 % del saldo en una operación. Así, aunque pierdas varias seguidas, la cuenta sobrevive.</p></div>
+  </div>
+  <h3 style="margin:26px 0 8px;font-size:20px">Cómo practicar una señal en MetaTrader 5 demo</h3>
+  <ol class="pasos">
+   <li>Abre MT5 con tu cuenta demo y busca el símbolo (por ejemplo XAUUSD) en «Observación del mercado».</li>
+   <li>Pulsa «Nueva orden», elige un volumen pequeño (por ejemplo 0,01 lotes) y escribe el Stop Loss y el Take Profit de la señal.</li>
+   <li>Elige «Comprar» o «Vender» según la señal.</li>
+   <li>Anota en una libreta la fecha, el motivo y el resultado. Revisar tus operaciones es lo que más enseña.</li>
+  </ol>
+ </section>
+</main>
+
+<footer><div class="wrap"><b>Solo educativo.</b> Las señales son ejemplos automáticos para practicar en cuenta demo, no asesoría financiera ni recomendaciones de inversión. Operar con dinero real tiene riesgo de pérdida. Datos de Yahoo Finance, que pueden tener retraso.</div></footer>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIPOS = ['Todos','Metales','Índices','Acciones','Divisas','Cripto'];
+const PERIODOS = [['cambio_dia','Hoy'],['cambio_semana','Semana'],['cambio_mes','Mes']];
+const guardar = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const leer = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+
+let datos = null, filtro = leer('filtro','Todos'), periodo = leer('periodo','cambio_dia'), elegido = leer('elegido', null);
+
+const fmt = (v, d=2) => v == null ? '—' : Number(v).toLocaleString('es-ES', {minimumFractionDigits:d, maximumFractionDigits:d});
+const pct = v => v == null ? '—' : (v > 0 ? '+' : '') + fmt(v) + ' %';
+const cls = v => v > 0 ? 'up-t' : v < 0 ? 'dn-t' : '';
+const etiqueta = s => s === 'COMPRA' ? 'Posible compra' : s === 'VENTA' ? 'Posible venta' : 'Esperar';
+
+function aviso(t) { const a = $('aviso'); a.textContent = t; a.style.display = 'block'; clearTimeout(aviso.t); aviso.t = setTimeout(() => a.style.display = 'none', 4000); }
+
+function chips(cont, items, actual, cb) {
+  cont.innerHTML = items.map(([v,t]) => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="${v===actual}">${esc(t)}</button>`).join('');
+  cont.onclick = e => { const b = e.target.closest('.chip'); if (b) cb(b.dataset.v); };
+}
+
+function hace(fecha) {
+  const m = Math.round((Date.now() - new Date(fecha)) / 60000);
+  if (m < 1) return 'hace un momento';
+  if (m < 60) return `hace ${m} min`;
+  const h = Math.round(m / 60);
+  return h < 24 ? `hace ${h} h` : new Date(fecha).toLocaleString('es-ES', {dateStyle:'medium', timeStyle:'short'});
+}
+
+function pintar() {
+  const A = datos.activos;
+  const ab = datos.mercado_ny === 'abierto';
+  $('mercado').textContent = datos.mercado_ny;
+  $('punto').classList.toggle('on', ab);
+  $('actualizado').textContent = 'Actualizado ' + hace(datos.generado);
+
+  const orden = A.filter(a => a.cambio_dia != null).sort((a,b) => b.cambio_dia - a.cambio_dia);
+  const mejor = orden[0], peor = orden[orden.length-1];
+  const sen = A.filter(a => a.senal !== 'ESPERAR');
+  $('titular').textContent = mejor ? `Hoy lidera ${mejor.nombre} con ${pct(mejor.cambio_dia)}` : 'Mercado sin datos';
+
+  const grupos = {};
+  A.forEach(a => { if (a.cambio_dia != null) (grupos[a.tipo] ??= []).push(a.cambio_dia); });
+  const tipos = Object.entries(grupos).map(([t,v]) => [t, v.reduce((x,y)=>x+y,0)/v.length]).sort((a,b)=>b[1]-a[1]);
+  const mejorTipo = tipos[0];
+  $('cifras').innerHTML = [
+    ['Mejor del día', mejor?.nombre, pct(mejor?.cambio_dia)],
+    ['Peor del día', peor?.nombre, pct(peor?.cambio_dia)],
+    ['Mejor mercado', mejorTipo?.[0], pct(mejorTipo?.[1]) + ' de media'],
+    ['Señales activas', String(sen.length), `${sen.filter(a=>a.senal==='COMPRA').length} compra · ${sen.filter(a=>a.senal==='VENTA').length} venta`],
+  ].map(([l,b,s]) => `<div class="cifra"><small>${esc(l)}</small><b>${esc(b ?? '—')}</b><span>${esc(s)}</span></div>`).join('');
+
+  if (!A.find(a => a.id === elegido)) elegido = (sen.sort((a,b)=>Math.abs(b.puntaje)-Math.abs(a.puntaje))[0] || mejor || A[0]).id;
+  dibujar();
+
+  chips($('filtros'), TIPOS.map(t => [t,t]), filtro, v => { filtro = v; guardar('filtro', v); pintar(); });
+  const vis = A.filter(a => filtro === 'Todos' || a.tipo === filtro);
+  const visSen = vis.filter(a => a.senal !== 'ESPERAR').sort((a,b) => Math.abs(b.puntaje) - Math.abs(a.puntaje));
+  $('senales').innerHTML = visSen.length ? visSen.map(tarjeta).join('') :
+    `<p class="vacio">Ahora no hay señales claras${filtro !== 'Todos' ? ' en ' + esc(filtro) : ''}. Cuando los indicadores no coinciden, lo mejor es esperar: no operar también es una decisión.</p>`;
+
+  chips($('periodos'), PERIODOS, periodo, v => { periodo = v; guardar('periodo', v); pintar(); });
+  const rk = vis.filter(a => a[periodo] != null).sort((a,b) => b[periodo] - a[periodo]);
+  const max = Math.max(...rk.map(a => Math.abs(a[periodo])), 0.01);
+  $('barras').innerHTML = rk.map(a => {
+    const v = a[periodo], w = Math.abs(v) / max * 50;
+    return `<div class="fila" data-id="${esc(a.id)}" tabindex="0"><span>${esc(a.nombre)}</span><span class="pista"><span class="barra ${v>=0?'up':'dn'}" style="width:${w}%"></span></span><span class="v ${cls(v)}">${pct(v)}</span></div>`;
+  }).join('');
+
+  $('tabla').innerHTML = vis.map(a => `<tr data-id="${esc(a.id)}" tabindex="0"><td><b>${esc(a.nombre)}</b></td><td>${esc(a.mt5)}</td><td class="n">${fmt(a.precio, a.decimales)}</td><td class="n ${cls(a.cambio_dia)}">${pct(a.cambio_dia)}</td><td class="n ${cls(a.cambio_semana)}">${pct(a.cambio_semana)}</td><td class="n">${fmt(a.rsi,0)}</td><td><span class="tag ${esc(a.senal)}">${etiqueta(a.senal)}</span></td></tr>`).join('');
+}
+
+function tarjeta(a) {
+  const tipo = {'+':'p','-':'m','=':'n'};
+  return `<article class="sen">
+    <h3><span>${esc(a.nombre)} <small style="font:500 14px Inter;color:var(--mute)">${esc(a.mt5)}</small></span><span class="tag ${esc(a.senal)}">${etiqueta(a.senal)}</span></h3>
+    <div class="niveles"><div><small>Entrada</small><b>${fmt(a.precio,a.decimales)}</b></div><div><small>Stop loss</small><b class="dn-t">${fmt(a.sl,a.decimales)}</b></div><div><small>Take profit</small><b class="up-t">${fmt(a.tp,a.decimales)}</b></div></div>
+    <ul class="razones">${a.razones.map(r => `<li class="${tipo[r.tipo]}"><b>${esc(r.titulo)}</b>${esc(r.texto)}</li>`).join('')}</ul>
+    <p class="leccion">${esc(a.leccion)}</p>
+    <button class="btn" type="button" data-ver="${esc(a.id)}" style="background:var(--hero);color:#fff">Ver gráfico</button>
+  </article>`;
+}
+
+function media(arr, n) { return arr.map((_, i) => i < n - 1 ? null : arr.slice(i - n + 1, i + 1).reduce((s, v) => s + v, 0) / n); }
+
+function dibujar() {
+  const a = datos?.activos.find(x => x.id === elegido); if (!a) return;
+  guardar('elegido', a.id);
+  $('cNombre').textContent = `${a.nombre} · ${a.mt5}`;
+  $('cPrecio').innerHTML = `${fmt(a.precio, a.decimales)} <span style="font-size:16px;color:${a.cambio_dia>=0?'#b6f36b':'#ffb0a3'}">${pct(a.cambio_dia)}</span>`;
+  $('lgNiveles').innerHTML = a.sl != null ? '<i style="background:#ff6f59"></i>Stop loss <i style="background:#b6f36b;margin-left:10px"></i>Take profit' : '';
+  const svg = $('chart'), W = svg.clientWidth || 600, H = svg.clientHeight || 300, P = {l:8, r:62, t:12, b:24};
+  const cierres = a.historial.map(h => h[1]);
+  const m20 = media(cierres, 20), m50 = media(cierres, 50);
+  const N = 90, ini = Math.max(0, cierres.length - N);
+  const ver = (arr) => arr.slice(ini);
+  const C = ver(cierres), M20 = ver(m20), M50 = ver(m50), F = a.historial.slice(ini).map(h => h[0]);
+  const todos = [...C, ...M20, ...M50, a.sl, a.tp].filter(v => v != null);
+  let lo = Math.min(...todos), hi = Math.max(...todos); const pad = (hi - lo) * .06 || 1; lo -= pad; hi += pad;
+  const x = i => P.l + i / (C.length - 1) * (W - P.l - P.r), y = v => P.t + (hi - v) / (hi - lo) * (H - P.t - P.b);
+  const linea = (arr, color, w) => { let d = '', on = false; arr.forEach((v, i) => { if (v == null) { on = false; return; } d += (on ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); on = true; }); return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round"/>`; };
+  let g = '';
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4; g += `<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff1f"/><text x="${W-P.r+6}" y="${y(v)+4}" fill="#cfe3dc" font-size="12">${fmt(v, a.decimales > 3 ? 4 : a.decimales > 2 ? 2 : 0)}</text>`; }
+  [0, Math.floor(C.length/2), C.length-1].forEach(i => { const f = new Date(F[i] + 'T12:00:00'); g += `<text x="${x(i)}" y="${H-6}" fill="#cfe3dc" font-size="12" text-anchor="${i===0?'start':i===C.length-1?'end':'middle'}">${f.toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</text>`; });
+  const nivel = (v, c) => v == null ? '' : `<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="6 5" stroke-width="1.5"/>`;
+  const area = `<path d="M${x(0)} ${H-P.b} ${C.map((v,i)=>'L'+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ')} L${x(C.length-1)} ${H-P.b}Z" fill="#ffffff12"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = g + area + linea(M50, '#8fd3ff', 1.5) + linea(M20, '#b6f36b', 1.5) + linea(C, '#ffffff', 2.2) + nivel(a.sl, '#ff6f59') + nivel(a.tp, '#b6f36b') + `<circle cx="${x(C.length-1)}" cy="${y(C[C.length-1])}" r="4" fill="#fff"/>`;
+  svg.setAttribute('aria-label', `Gráfico de ${a.nombre} de los últimos ${C.length} días`);
+}
+
+function elegir(id) { elegido = id; dibujar(); window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }
+document.addEventListener('click', e => { const t = e.target.closest('[data-ver],[data-id]'); if (t) elegir(t.dataset.ver || t.dataset.id); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter') { const t = e.target.closest('[data-id]'); if (t) elegir(t.dataset.id); } });
+const ro = new ResizeObserver(() => dibujar()); ro.observe($('chart'));
+
+// Avisos en el navegador mientras la página está abierta
+function notificar(nuevas) {
+  if (!leer('notif', false) || !('Notification' in window) || Notification.permission !== 'granted') return;
+  nuevas.forEach(a => { try { new Notification(`${etiqueta(a.senal)}: ${a.nombre} (${a.mt5})`, { body: a.razones.filter(r => r.tipo !== '=').map(r => r.titulo).join(' · ') + ' — Solo para demo.' }); } catch {} });
+}
+function botonNotif() {
+  const on = leer('notif', false) && 'Notification' in window && Notification.permission === 'granted';
+  $('btnNotif').textContent = on ? 'Avisos del navegador activados' : 'Activar avisos en este navegador';
+}
+$('btnNotif').addEventListener('click', async () => {
+  if (!('Notification' in window)) { aviso('Este navegador no permite avisos. Usa los avisos de Telegram.'); return; }
+  if (leer('notif', false) && Notification.permission === 'granted') { guardar('notif', false); botonNotif(); aviso('Avisos del navegador desactivados.'); return; }
+  try { const p = await Notification.requestPermission(); guardar('notif', p === 'granted'); aviso(p === 'granted' ? 'Listo: te avisará de nuevas señales mientras la página esté abierta.' : 'No diste permiso de avisos.'); } catch { aviso('No se pudieron activar los avisos.'); }
+  botonNotif();
+});
+botonNotif();
+
+async function cargar(manual) {
+  try {
+    const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    const nuevo = await r.json();
+    const antes = leer('senalesVistas', {});
+    const nuevas = nuevo.activos.filter(a => a.senal !== 'ESPERAR' && antes[a.id] && antes[a.id] !== a.senal);
+    guardar('senalesVistas', Object.fromEntries(nuevo.activos.map(a => [a.id, a.senal])));
+    datos = nuevo; pintar(); notificar(nuevas);
+    if (manual) aviso('Datos actualizados.');
+  } catch (err) {
+    if (!datos) { $('titular').textContent = 'No se pudieron cargar los datos'; $('actualizado').textContent = 'Revisa tu conexión e inténtalo de nuevo.'; }
+    else if (manual) aviso('No se pudo actualizar. Se reintentará sola.');
+  }
+}
+$('btnRefrescar').addEventListener('click', () => cargar(true));
+setInterval(() => { if (datos) $('actualizado').textContent = 'Actualizado ' + hace(datos.generado); }, 60000);
+setInterval(cargar, 5 * 60000);
+cargar();
+}
+</script>
+</body>
+</html>

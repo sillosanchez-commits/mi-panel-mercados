@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía: instalar en el celular</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;background:#ffffff;color:#10201c;font:28px/1.45 Inter,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,"Segoe UI",sans-serif;line-height:1.08}
+.hero{background:#00463c;color:#fff;padding:64px 64px 56px}
+.hero small{color:#e6f5c8;font-size:26px;font-weight:600}
+.hero h1{font-size:72px;margin:14px 0 18px}
+.hero p{color:#e6f5c8;font-size:30px;max-width:900px}
+.ruta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.ruta span{background:#0a5a4d;border-radius:999px;padding:10px 22px;font-size:24px;font-weight:600}
+.ruta span b{color:#b6f36b;margin-right:8px}
+.paso{display:grid;grid-template-columns:1fr 400px;gap:44px;padding:60px 64px;border-bottom:2px solid #e2e8e5;align-items:center}
+.paso:nth-of-type(even){background:#f5f8f6}
+.num{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#00463c;color:#b6f36b;font:700 38px "Inter Tight",sans-serif;margin-bottom:18px}
+.donde{display:inline-block;margin-left:14px;vertical-align:14px;font-size:22px;font-weight:600;padding:6px 16px;border-radius:999px;background:#e6f5c8;color:#00463c}
+.donde.pc{background:#ffe2dc;color:#8a2a1a}
+h2{font-size:50px;margin-bottom:20px}
+ol{padding-left:40px}ol li{margin-bottom:12px}
+li b,p b{color:#00463c}
+.nota{margin-top:18px;font-size:24px;color:#566661;border-left:5px solid #ff6f59;padding-left:16px}
+.cel{width:400px;background:#10201c;border-radius:56px;padding:18px;box-shadow:0 20px 50px #00463c33}
+.pant{background:#e9eef0;border-radius:40px;overflow:hidden;min-height:620px;display:flex;flex-direction:column;font-size:22px}
+.barra{background:#2a7fb8;color:#fff;padding:22px 24px 18px;font-weight:700;display:flex;align-items:center;gap:14px}
+.av{width:46px;height:46px;border-radius:50%;background:#7fc2ea;display:flex;align-items:center;justify-content:center;font-size:22px}
+.chat{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.b{max-width:82%;padding:12px 16px;border-radius:18px;background:#fff;line-height:1.35}
+.b.yo{align-self:flex-end;background:#d7f6c4}
+.b.hl{outline:4px solid #ff6f59}
+.mono{font-family:Consolas,monospace;font-size:19px;word-break:break-all}
+.nav{background:#fff;padding:22px 20px 14px;border-bottom:1px solid #d5dcd9}
+.url{background:#eef1f0;border-radius:999px;padding:12px 18px;font-size:19px;color:#333;word-break:break-all}
+.json{padding:22px;font-family:Consolas,monospace;font-size:20px;color:#333;line-height:1.6;background:#fff;flex:1}
+.json mark{background:#ffe2dc;outline:3px solid #ff6f59;border-radius:4px;padding:0 4px}
+.pc-card{background:#fff;border:2px solid #e2e8e5;border-radius:28px;padding:30px;font-size:23px}
+.pc-card .pant2{background:#0d1117;color:#e6edf3;border-radius:16px;padding:22px;font-family:Consolas,monospace;font-size:20px;line-height:1.7}
+.pc-card .pant2 span{color:#7ee787}
+.pc-base{height:22px;background:#c9d1ce;border-radius:0 0 20px 20px;margin:0 -30px -30px;margin-top:22px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{background:#10201c;border-radius:36px;padding:12px}
+.mini .pant{min-height:440px;border-radius:26px;font-size:19px;background:#fff}
+.mini h3{color:#fff;text-align:center;font-size:22px;padding:6px 0 10px}
+.menu{margin:16px;border-radius:16px;box-shadow:0 6px 24px #0003;overflow:hidden}
+.menu div{padding:14px 16px;border-bottom:1px solid #eee}
+.menu .sel{background:#e6f5c8;font-weight:700;outline:3px solid #ff6f59;outline-offset:-3px}
+.icono{margin:auto 16px 18px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:17px}
+.icono i{width:70px;height:70px;border-radius:18px;background:#00463c;display:block;position:relative}
+.icono i::after{content:"";position:absolute;left:14px;right:14px;bottom:18px;height:24px;border-left:5px solid #b6f36b;border-bottom:5px solid #b6f36b;transform:skewX(-10deg)}
+.notif{background:#fff;border-radius:22px;margin:18px;padding:16px 18px;box-shadow:0 6px 20px #0002;font-size:20px;line-height:1.35}
+.notif small{color:#667;display:block;margin-bottom:4px}
+.lock{background:linear-gradient(#0a3a32,#00463c);color:#fff}
+.hora{text-align:center;font:600 84px "Inter Tight",sans-serif;padding:40px 0 4px}
+.fecha{text-align:center;color:#e6f5c8;margin-bottom:10px}
+.lock .notif{color:#10201c}
+.fin{background:#00463c;color:#e6f5c8;padding:48px 64px;font-size:24px}
+.fin h2{color:#fff;font-size:42px;margin-bottom:14px}
+.fin b{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="hero">
+ <small>Mi panel de mercados · guía rápida</small>
+ <h1>Cómo tenerlo en tu celular con avisos</h1>
+ <p>Sigue estos 5 pasos una sola vez. Después te llegarán solos los avisos de apertura, cierre y posibilidades para practicar en tu demo.</p>
+ <div class="ruta"><span><b>1</b>Crear bot</span><span><b>2</b>Tu número de chat</span><span><b>3</b>Subir a GitHub</span><span><b>4</b>Instalar la página</span><span><b>5</b>Activar avisos</span></div>
+</div>
+
+<div class="paso">
+ <div>
+  <div class="num">1</div><span class="donde">En el celular</span>
+  <h2>Crea tu bot de Telegram</h2>
+  <ol>
+   <li>Abre Telegram y busca <b>@BotFather</b> (con la insignia azul).</li>
+   <li>Pulsa <b>Iniciar</b> y escribe <b>/newbot</b>.</li>
+   <li>Escribe un nombre: <b>Mis Mercados</b>.</li>
+   <li>Escribe un usuario que termine en <b>bot</b>, por ejemplo <b>mismercados123_bot</b>.</li>
+   <li>Copia el <b>token</b> que te da y guárdalo en tus notas.</li>
+  </ol>
+  <p class="nota">El token es como una contraseña: no se lo pases a nadie.</p>
+ </div>
+ <div class="cel"><div class="pant">
+  <div class="barra"><span class="av">🤖</span>BotFather</div>
+  <div class="chat">
+   <div class="b yo">/newbot</div>
+   <div class="b">¿Cómo se llamará tu bot?</div>
+   <div class="b yo">Mis Mercados</div>
+   <div class="b">Ahora elige un usuario. Debe terminar en «bot».</div>
+   <div class="b yo">mismercados123_bot</div>
+   <div class="b hl">¡Listo! Usa este token:<br><span class="mono">123456789:AAH4kX…</span></div>
+  </div>
+ </div></div>
+</div>
+
+<div class="paso">
+ <div>
+  <div class="num">2</div><span class="donde">En el celular</span>
+  <h2>Consigue tu número de chat</h2>
+  <ol>
+   <li>Abre tu bot nuevo (toca el enlace <b>t.me/mismercados123_bot</b>), pulsa <b>Iniciar</b> y escríbele <b>hola</b>.</li>
+   <li>En el navegador del celular escribe esta dirección, poniendo tu token en vez de TOKEN:<br><span class="mono">api.telegram.org/botTOKEN/getUpdates</span></li>
+   <li>Busca <b>"chat":{"id":</b> y anota el número que sigue. Ese es tu <b>chat_id</b>.</li>
+  </ol>
+  <p class="nota">Si sale vacío, vuelve a escribirle «hola» a tu bot y recarga la página.</p>
+ </div>
+ <div class="cel"><div class="pant">
+  <div class="nav"><div class="url">api.telegram.org/bot123456789:AAH4kX…/getUpdates</div></div>
+  <div class="json">{"ok":true,"result":[{<br>&nbsp;"update_id":5123,<br>&nbsp;"message":{<br>&nbsp;&nbsp;"chat":{"id":<mark>987654321</mark>,<br>&nbsp;&nbsp;&nbsp;"first_name":"Tú",<br>&nbsp;&nbsp;&nbsp;"type":"private"},<br>&nbsp;&nbsp;"text":"hola"<br>&nbsp;}<br>}]}</div>
+ </div></div>
+</div>
+
+<div class="paso">
+ <div>
+  <div class="num">3</div><span class="donde pc">En la computadora · una sola vez</span>
+  <h2>Sube la plataforma a GitHub</h2>
+  <ol>
+   <li>Crea una cuenta gratis en <b>github.com</b> y un repositorio <b>público</b> llamado <b>mi-panel-mercados</b>.</li>
+   <li>Pulsa <b>uploading an existing file</b> y arrastra todo lo de la carpeta <b>plataforma_mercados</b>.</li>
+   <li>En <b>Settings → Secrets → Actions</b> crea <b>TELEGRAM_TOKEN</b> y <b>TELEGRAM_CHAT_ID</b>.</li>
+   <li>En <b>Settings → Pages</b> elige <b>main</b> y <b>/docs</b>.</li>
+   <li>En <b>Actions</b> pulsa <b>Run workflow</b>.</li>
+  </ol>
+  <p class="nota">Los detalles están en el archivo LEEME.md de la carpeta.</p>
+ </div>
+ <div class="pc-card">
+  <div class="pant2">Secrets › Actions<br><span>✔</span> TELEGRAM_TOKEN<br><span>✔</span> TELEGRAM_CHAT_ID<br><br>Pages › main › /docs<br><span>✔</span> Tu página está en:<br>tu-usuario.github.io/<br>mi-panel-mercados</div>
+  <div class="pc-base"></div>
+ </div>
+</div>
+
+<div class="paso">
+ <div>
+  <div class="num">4</div><span class="donde">En el celular</span>
+  <h2>Instala la página como una app</h2>
+  <p style="margin-bottom:14px">Abre <b>tu-usuario.github.io/mi-panel-mercados</b> en el navegador y:</p>
+  <ol>
+   <li><b>Android (Chrome):</b> toca los <b>⋮</b> de arriba a la derecha y pulsa <b>Agregar a pantalla principal</b>.</li>
+   <li><b>iPhone (Safari):</b> toca <b>Compartir</b> (el cuadrado con la flecha) y pulsa <b>Agregar a inicio</b>.</li>
+  </ol>
+  <p class="nota">Te queda un ícono en la pantalla de inicio que abre tu panel directamente.</p>
+ </div>
+ <div class="dos">
+  <div class="mini"><h3>Android</h3><div class="pant">
+   <div class="menu"><div>Nueva pestaña</div><div>Favoritos</div><div>Compartir…</div><div class="sel">Agregar a pantalla principal</div></div>
+   <div class="icono"><i></i>Mi panel</div>
+  </div></div>
+  <div class="mini"><h3>iPhone</h3><div class="pant">
+   <div class="menu"><div>Copiar</div><div>Añadir a favoritos</div><div class="sel">Agregar a inicio</div><div>Imprimir</div></div>
+   <div class="icono"><i></i>Mi panel</div>
+  </div></div>
+ </div>
+</div>
+
+<div class="paso">
+ <div>
+  <div class="num">5</div><span class="donde">En el celular</span>
+  <h2>Activa los avisos</h2>
+  <ol>
+   <li>En Telegram abre tu bot y comprueba que <b>no esté silenciado</b>.</li>
+   <li>En los <b>Ajustes</b> del celular, entra a <b>Telegram → Notificaciones</b> y permítelas.</li>
+   <li>Opcional: en tu panel pulsa <b>Activar avisos en este navegador</b> y luego <b>Permitir</b>.</li>
+  </ol>
+  <p class="nota">Los avisos de Telegram llegan aunque el celular esté bloqueado. Los del navegador, solo con la página abierta.</p>
+ </div>
+ <div class="cel"><div class="pant lock">
+  <div class="hora">8:31</div><div class="fecha">lunes</div>
+  <div class="notif"><small>Mis Mercados · ahora</small><b>🔔 ABRIÓ la bolsa de Nueva York</b><br>Lidera Plata +2,32 %. 4 posibilidades para practicar en demo…</div>
+  <div class="notif"><small>Mis Mercados · 10:02</small><b>⚡ Nueva posibilidad</b><br>🟢 Tesla (TSLA): posible COMPRA en demo. Por qué: tendencia alcista…</div>
+ </div></div>
+</div>
+
+<div class="fin">
+ <h2>Qué te va a llegar (hora de Ecuador)</h2>
+ <p><b>Apertura de Nueva York:</b> 8:30 a. m. de noviembre a marzo · 9:30 a. m. de marzo a noviembre.<br>
+ <b>Cierre:</b> 3:00 p. m. de noviembre a marzo · 4:00 p. m. de marzo a noviembre.<br>
+ <b>Durante el día:</b> cada nueva posibilidad de compra o venta, con su explicación.</p>
+ <p style="margin-top:20px">Solo para aprender con cuenta demo. No es asesoría financiera.</p>
+</div>
+
+</body>
+</html>
