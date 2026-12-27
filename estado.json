@@ -1,0 +1,9 @@
+{
+  "avisados": {
+    "^GSPC": "2026-12-26:COMPRA",
+    "^IXIC": "2026-12-26:COMPRA",
+    "TSLA": "2026-12-26:COMPRA",
+    "AMZN": "2026-12-26:COMPRA"
+  },
+  "iniciado": true
+}
