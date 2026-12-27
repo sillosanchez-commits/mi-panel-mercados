@@ -180,6 +180,9 @@ def main():
 
     # 1) Apertura y cierre de la bolsa de Nueva York
     evento = args.forzar
+    # Al pulsar "Run workflow" a mano en GitHub se envía un resumen, para comprobar que todo funciona
+    if not evento and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        evento = "resumen"
     if not evento and dia_habil:
         if 9 * 60 + 30 <= minutos_ny < 12 * 60 and estado.get("apertura") != hoy_ny:
             evento = "apertura"
