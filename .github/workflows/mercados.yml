@@ -2,12 +2,13 @@ name: Analizar mercados y avisar
 
 on:
   schedule:
-    - cron: "*/30 * * * 1-5"
-    - cron: "0 */2 * * 0,6"
+    - cron: "*/5 * * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: mercados
@@ -16,6 +17,9 @@ concurrency:
 jobs:
   analizar:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,10 +33,15 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           URL_PAGINA: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python main.py
-      - name: Guardar datos actualizados
+      - name: Guardar avisos enviados
         run: |
           git config user.name "robot-mercados"
           git config user.email "robot-mercados@users.noreply.github.com"
-          git add docs/data.json estado.json || true
-          git diff --cached --quiet || git commit -m "Datos actualizados"
-          git push
+          git add estado.json || true
+          git diff --cached --quiet || (git commit -m "Avisos actualizados" && git push)
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: publicar
+        uses: actions/deploy-pages@v4
