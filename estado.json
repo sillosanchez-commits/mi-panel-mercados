@@ -1,10 +1,10 @@
 {
   "avisados": {
-    "^GSPC": "2026-12-27:COMPRA",
-    "^IXIC": "2026-12-27:COMPRA",
-    "TSLA": "2026-12-27:COMPRA",
-    "AMZN": "2026-12-27:COMPRA",
-    "GC=F": "2026-12-27:VENTA"
+    "^GSPC": "2026-12-28:COMPRA",
+    "^IXIC": "2026-12-28:COMPRA",
+    "TSLA": "2026-12-28:COMPRA",
+    "AMZN": "2026-12-28:COMPRA",
+    "GC=F": "2026-12-28:VENTA"
   },
   "iniciado": true
 }
