@@ -5,7 +5,9 @@
     "TSLA": "2026-12-28:COMPRA",
     "AMZN": "2026-12-28:COMPRA",
     "GC=F": "2026-12-28:VENTA",
-    "USDJPY=X": "2026-12-28:COMPRA"
+    "USDJPY=X": "2026-12-28:COMPRA",
+    "NVDA": "2026-12-28:VENTA"
   },
-  "iniciado": true
+  "iniciado": true,
+  "apertura": "2026-12-28"
 }
