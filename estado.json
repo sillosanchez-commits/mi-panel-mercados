@@ -4,7 +4,8 @@
     "^IXIC": "2026-12-28:COMPRA",
     "TSLA": "2026-12-28:COMPRA",
     "AMZN": "2026-12-28:COMPRA",
-    "GC=F": "2026-12-28:VENTA"
+    "GC=F": "2026-12-28:VENTA",
+    "USDJPY=X": "2026-12-28:COMPRA"
   },
   "iniciado": true
 }
