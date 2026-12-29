@@ -6,7 +6,8 @@
     "AMZN": "2026-12-29:COMPRA",
     "GC=F": "2026-12-29:VENTA",
     "USDJPY=X": "2026-12-28:COMPRA",
-    "NVDA": "2026-12-28:VENTA"
+    "NVDA": "2026-12-28:VENTA",
+    "BTC-USD": "2026-12-29:VENTA"
   },
   "iniciado": true,
   "apertura": "2026-12-28",
