@@ -9,7 +9,8 @@
     "NVDA": "2026-12-28:VENTA",
     "BTC-USD": "2026-12-29:VENTA",
     "ETH-USD": "2026-12-29:VENTA",
-    "EURUSD=X": "2026-12-29:VENTA"
+    "EURUSD=X": "2026-12-29:VENTA",
+    "SI=F": "2026-12-29:VENTA"
   },
   "iniciado": true,
   "apertura": "2026-12-29",
