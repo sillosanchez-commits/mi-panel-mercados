@@ -1,18 +1,18 @@
 {
   "avisados": {
     "^GSPC": "2026-12-29:COMPRA",
-    "^IXIC": "2026-12-28:COMPRA",
+    "^IXIC": "2026-12-31:VENTA",
     "TSLA": "2026-12-30:VENTA",
     "AMZN": "2026-12-30:COMPRA",
     "GC=F": "2026-12-31:VENTA",
     "USDJPY=X": "2026-12-30:COMPRA",
-    "NVDA": "2026-12-28:VENTA",
+    "NVDA": "2026-12-31:VENTA",
     "BTC-USD": "2026-12-30:VENTA",
     "ETH-USD": "2026-12-31:COMPRA",
     "EURUSD=X": "2026-12-29:VENTA",
     "SI=F": "2026-12-30:VENTA"
   },
   "iniciado": true,
-  "apertura": "2026-12-30",
+  "apertura": "2026-12-31",
   "cierre": "2026-12-30"
 }
