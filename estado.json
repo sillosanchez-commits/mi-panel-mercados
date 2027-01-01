@@ -1,12 +1,12 @@
 {
   "avisados": {
-    "^GSPC": "2026-12-31:VENTA",
-    "^IXIC": "2026-12-31:VENTA",
+    "^GSPC": "2027-01-01:VENTA",
+    "^IXIC": "2027-01-01:VENTA",
     "TSLA": "2026-12-30:VENTA",
     "AMZN": "2026-12-30:COMPRA",
     "GC=F": "2026-12-31:VENTA",
     "USDJPY=X": "2026-12-30:COMPRA",
-    "NVDA": "2026-12-31:VENTA",
+    "NVDA": "2027-01-01:VENTA",
     "BTC-USD": "2026-12-30:VENTA",
     "ETH-USD": "2026-12-31:COMPRA",
     "EURUSD=X": "2026-12-31:VENTA",
